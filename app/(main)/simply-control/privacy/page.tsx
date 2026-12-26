@@ -19,9 +19,9 @@ export default function SimplyControlPrivacyPage() {
 					<strong>Publisher:</strong> John McWhirter
 					<br />
 					<strong>Contact:</strong>{' '}
-					<a href='mailto:bravoke1999@gmail.com' className='text-primary hover:underline'>
-						bravoke1999@gmail.com
-					</a>
+					<Link href='/simply-control/support#contact' className='text-primary hover:underline'>
+						Simply Control contact form
+					</Link>
 				</p>
 			</header>
 
@@ -72,7 +72,7 @@ export default function SimplyControlPrivacyPage() {
 					Apple defines &ldquo;collect&rdquo; as transmitting data off the device so the developer or a third-party
 					partner can access it.
 				</p>
-				<p>Simply Control does not transmit the information listed above to the publisher. The publisher does not collect:</p>
+				<p>Simply Control does not transmit the information listed above to the publisher. Through the app, the publisher does not collect:</p>
 				<ul className='list-disc pl-6 space-y-1.5'>
 					<li>Contact information</li>
 					<li>Account credentials</li>
@@ -85,8 +85,16 @@ export default function SimplyControlPrivacyPage() {
 				</ul>
 				<p>App Store purchase and payment are handled by Apple. The app does not receive your payment card details.</p>
 				<p>
-					If you email support, the publisher receives the email address and message you choose to send. That
-					correspondence is used only to answer you.
+					If you use the contact form on this website, the publisher receives the name, email address, and message you
+					choose to send. That correspondence is used only to answer you. The same form is available on the{' '}
+					<Link href='/simply-control/support#contact' className='text-primary hover:underline'>
+						support page
+					</Link>{' '}
+					and the{' '}
+					<Link href='/#connect' className='text-primary hover:underline'>
+						homepage contact section
+					</Link>
+					.
 				</p>
 			</section>
 
@@ -139,12 +147,12 @@ export default function SimplyControlPrivacyPage() {
 					for a short step-by-step summary.
 				</p>
 				<p>
-					To ask the publisher a privacy question, email{' '}
-					<a href='mailto:bravoke1999@gmail.com' className='text-primary hover:underline'>
-						bravoke1999@gmail.com
-					</a>
+					To ask the publisher a privacy question, use the{' '}
+					<Link href='/simply-control/support#contact' className='text-primary hover:underline'>
+						Simply Control contact form
+					</Link>
 					. Because the publisher does not keep a copy of your pairing credentials or TV metadata, a deletion request to
-					the publisher applies to support email you previously sent.
+					the publisher applies to contact-form messages you previously sent.
 				</p>
 			</section>
 
@@ -188,8 +196,8 @@ export default function SimplyControlPrivacyPage() {
 			<section className='space-y-3'>
 				<h2 className='text-2xl font-bold'>International use</h2>
 				<p>
-					The app is intended to run on your Mac and local network. Support email is handled by the publisher at the
-					contact address above.
+					The app is intended to run on your Mac and local network. Support and privacy requests sent through the
+					contact form are handled by the publisher.
 				</p>
 			</section>
 
@@ -209,9 +217,9 @@ export default function SimplyControlPrivacyPage() {
 				<p>
 					John McWhirter
 					<br />
-					<a href='mailto:bravoke1999@gmail.com' className='text-primary hover:underline'>
-						bravoke1999@gmail.com
-					</a>
+					<Link href='/simply-control/support#contact' className='text-primary hover:underline'>
+						Simply Control contact form
+					</Link>
 					<br />
 					Need help with the app? Visit the{' '}
 					<Link href='/simply-control/support' className='text-primary hover:underline'>

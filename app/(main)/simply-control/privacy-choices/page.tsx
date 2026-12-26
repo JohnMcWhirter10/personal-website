@@ -13,9 +13,9 @@ export default function SimplyControlPrivacyChoicesPage() {
 				<h1 className='text-3xl font-bold tracking-tight'>User Privacy Choices</h1>
 				<p className='text-sm text-muted-foreground'>
 					<strong>App:</strong> Simply Control · <strong>Publisher:</strong> John McWhirter ·{' '}
-					<a href='mailto:bravoke1999@gmail.com' className='text-primary hover:underline'>
-						bravoke1999@gmail.com
-					</a>
+					<Link href='/simply-control/support#contact' className='text-primary hover:underline'>
+						Contact form
+					</Link>
 				</p>
 			</header>
 
@@ -64,13 +64,14 @@ export default function SimplyControlPrivacyChoicesPage() {
 			</section>
 
 			<section className='space-y-3'>
-				<h2 className='text-2xl font-bold'>Support emails</h2>
+				<h2 className='text-2xl font-bold'>Contact form messages</h2>
 				<p>
-					If you have previously emailed support at{' '}
-					<a href='mailto:bravoke1999@gmail.com' className='text-primary hover:underline'>
-						bravoke1999@gmail.com
-					</a>{' '}
-					and want those messages deleted, email from the same address and ask to remove your correspondence.
+					If you have previously sent a support or privacy message through the contact form and want those messages
+					deleted, send a new request from the same email address using the{' '}
+					<Link href='/simply-control/support#contact' className='text-primary hover:underline'>
+						Simply Control contact form
+					</Link>{' '}
+					and ask to remove your correspondence.
 				</p>
 			</section>
 

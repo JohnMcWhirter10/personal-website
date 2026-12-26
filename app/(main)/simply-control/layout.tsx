@@ -30,14 +30,10 @@ export default function SimplyControlLayout({ children }: { children: React.Reac
 			<footer className='border-t border-border'>
 				<div className='container mx-auto max-w-4xl px-4 py-6 text-sm text-muted-foreground space-y-2'>
 					<p>
-						<strong>Simply Control</strong> · Version 1.0.0 · macOS 13.0 or later · Publisher: John McWhirter (
-						<a
-							href='mailto:bravoke1999@gmail.com'
-							className='text-primary hover:underline'
-						>
-							bravoke1999@gmail.com
-						</a>
-						)
+						<strong>Simply Control</strong> · Version 1.0.0 · macOS 13.0 or later · Publisher: John McWhirter ·{' '}
+						<Link href='/simply-control/support#contact' className='text-primary hover:underline'>
+							Contact
+						</Link>
 					</p>
 					<p>
 						Apple, Apple TV, Mac, macOS, and App Store are trademarks of Apple Inc., registered in the U.S. and other

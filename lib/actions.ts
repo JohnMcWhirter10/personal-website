@@ -20,10 +20,10 @@ function isRateLimited(ip: string): boolean {
 	return false;
 }
 
-export async function create(formData: FormData) {
+export async function create(formData: FormData): Promise<{ ok: true } | { ok: false; error: string }> {
 	const databaseUrl = process.env.DATABASE_URL;
 	if (!databaseUrl) {
-		throw new Error('Failed to save form submission');
+		return { ok: false, error: 'The contact form is unavailable right now. Please try again later.' };
 	}
 
 	const headerStore = await headers();
@@ -33,7 +33,7 @@ export async function create(formData: FormData) {
 		'unknown';
 
 	if (isRateLimited(ip)) {
-		throw new Error('Failed to save form submission');
+		return { ok: false, error: 'Too many messages were sent from this network. Please try again later.' };
 	}
 
 	const parsed = ContactSchema.safeParse({
@@ -43,7 +43,7 @@ export async function create(formData: FormData) {
 	});
 
 	if (!parsed.success) {
-		throw new Error('Failed to save form submission');
+		return { ok: false, error: 'Please check the form fields and try again.' };
 	}
 
 	const sql = neon(databaseUrl);
@@ -54,8 +54,9 @@ export async function create(formData: FormData) {
 			parsed.data.email,
 			parsed.data.message,
 		]);
+		return { ok: true };
 	} catch (error) {
 		console.error('Error inserting form data:', error);
-		throw new Error('Failed to save form submission');
+		return { ok: false, error: 'The message could not be sent. Please try again later.' };
 	}
 }

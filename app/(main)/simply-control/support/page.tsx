@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ContactForm } from '@/components/contact-form';
 
 export const metadata: Metadata = {
 	title: 'Simply Control — Support',
-	description: 'Support, troubleshooting, and contact details for Simply Control on macOS.',
+	description: 'Support, troubleshooting, and contact form for Simply Control on macOS.',
 };
 
 const shortcuts = [
@@ -22,16 +23,16 @@ export default function SimplyControlSupportPage() {
 			<header className='space-y-2'>
 				<h1 className='text-3xl font-bold tracking-tight'>Simply Control Support</h1>
 				<p className='text-sm text-muted-foreground'>
-					<strong>App:</strong> Simply Control (version 1.0.0, build 1)
+					<strong>App:</strong> Simply Control (version 1.0.0)
 					<br />
 					<strong>Requires:</strong> macOS 13.0 or later
 					<br />
 					<strong>Publisher:</strong> John McWhirter
 					<br />
-					<strong>Support email:</strong>{' '}
-					<a href='mailto:bravoke1999@gmail.com' className='text-primary hover:underline'>
-						bravoke1999@gmail.com
-					</a>
+					<strong>Contact:</strong>{' '}
+					<Link href='/simply-control/support#contact' className='text-primary hover:underline'>
+						contact form on this page
+					</Link>
 					<br />
 					<strong>Privacy policy:</strong>{' '}
 					<Link href='/simply-control/privacy' className='text-primary hover:underline'>
@@ -40,14 +41,11 @@ export default function SimplyControlSupportPage() {
 				</p>
 			</header>
 
-			<section className='space-y-3'>
+			<section id='contact' className='space-y-3 scroll-mt-6'>
 				<h2 className='text-2xl font-bold'>Contact</h2>
 				<p>
-					Email{' '}
-					<a href='mailto:bravoke1999@gmail.com' className='text-primary hover:underline'>
-						bravoke1999@gmail.com
-					</a>{' '}
-					for app issues, pairing problems, feedback, or feature requests. Include:
+					Use the contact form below for app issues, pairing problems, feedback, privacy questions, or feature
+					requests. Include:
 				</p>
 				<ul className='list-disc pl-6 space-y-1.5'>
 					<li>Mac computer model and macOS operating system version</li>
@@ -55,7 +53,16 @@ export default function SimplyControlSupportPage() {
 					<li>TV model and software version, if known</li>
 					<li>What you expected, and what happened</li>
 				</ul>
-				<p>The publisher aims to reply within 5 business days.</p>
+				<p>
+					You can also use the{' '}
+					<Link href='/#connect' className='text-primary hover:underline'>
+						contact form on the homepage
+					</Link>
+					. The publisher aims to reply within 5 business days.
+				</p>
+				<div className='max-w-xl rounded-lg border border-border p-6'>
+					<ContactForm />
+				</div>
 			</section>
 
 			<section className='space-y-3'>

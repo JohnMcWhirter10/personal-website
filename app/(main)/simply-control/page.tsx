@@ -38,7 +38,7 @@ export default function SimplyControlMarketingPage() {
 						volume, apps, and text entry directly from your computer.
 					</p>
 					<p className='text-sm text-muted-foreground'>
-						Version 1.0.0 (build 1) · Requires macOS 13.0 or later · Copyright © 2026 John McWhirter
+						Version 1.0.0 · Requires macOS 13.0 or later · Copyright © 2026 John McWhirter
 					</p>
 				</div>
 			</section>

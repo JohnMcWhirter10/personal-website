@@ -19,9 +19,9 @@ export default function SimplyControlTermsPage() {
 					<strong>Effective date:</strong> 26 December 2026
 					<br />
 					<strong>Contact:</strong>{' '}
-					<a href='mailto:bravoke1999@gmail.com' className='text-primary hover:underline'>
-						bravoke1999@gmail.com
-					</a>
+					<Link href='/simply-control/support#contact' className='text-primary hover:underline'>
+						Simply Control contact form
+					</Link>
 				</p>
 			</header>
 
@@ -126,9 +126,9 @@ export default function SimplyControlTermsPage() {
 				<p>
 					John McWhirter
 					<br />
-					<a href='mailto:bravoke1999@gmail.com' className='text-primary hover:underline'>
-						bravoke1999@gmail.com
-					</a>
+					<Link href='/simply-control/support#contact' className='text-primary hover:underline'>
+						Simply Control contact form
+					</Link>
 				</p>
 			</section>
 		</article>

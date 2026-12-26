@@ -19,7 +19,8 @@ export function proxy(request: NextRequest) {
 		pathname.startsWith('/_next') ||
 		pathname.startsWith('/aetheron') ||
 		pathname.startsWith('/ecen-758-dbpedia') ||
-		/\.(pdf|png|jpe?g|gif|webp|svg|ico|txt|xml|webmanifest|woff2?)$/i.test(pathname)
+		pathname.startsWith('/simply-control') ||
+		/\.(pdf|png|jpe?g|gif|webp|svg|ico|txt|xml|webmanifest|woff2?|tar\.gz)$/i.test(pathname)
 	) {
 		return NextResponse.next();
 	}

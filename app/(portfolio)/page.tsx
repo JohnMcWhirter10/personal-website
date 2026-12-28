@@ -1,16 +1,26 @@
 'use client';
 
 import { useRef } from 'react';
-import { MainSidebar } from '@/components/main-sidebar';
-import { Section } from '@/components/section';
-import { sections } from '@/lib/data';
-import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { motion, MotionConfig } from 'framer-motion';
-import { Menu } from 'lucide-react';
+import { Navigation } from '@/components/portfolio/navigation';
+import About from '@/components/sections/about';
+import Experience from '@/components/sections/experience';
+import Projects from '@/components/sections/projects';
+import Education from '@/components/sections/education';
+import Connect from '@/components/sections/connect';
+import { sections } from '@/lib/data';
+import { rise } from '@/lib/motion';
 import { useActiveSection } from '@/hooks/use-active-section';
-import { isMobileViewport, scrollToSection } from '@/lib/scroll';
 
 const sectionIds = sections.map((section) => section.id);
+const views = {
+	about: About,
+	experience: Experience,
+	projects: Projects,
+	skills: () => null,
+	education: Education,
+	connect: Connect,
+};
 
 export default function Home() {
 	return (
@@ -23,68 +33,29 @@ export default function Home() {
 function Portfolio() {
 	const sectionRefs = useRef<(HTMLElement | null)[]>([]);
 	const activeSection = useActiveSection(sectionRefs, sectionIds);
-	const activeTitle = sections.find((section) => section.id === activeSection)?.title ?? 'About';
-
-	const navigateToSection = (index: number) => {
-		const sectionRef = sectionRefs.current[index];
-		if (sectionRef) {
-			scrollToSection(sectionRef, { isMobile: isMobileViewport() });
-		}
-	};
 
 	return (
-		<SidebarProvider>
-			<MainSidebar sections={sections} sectionRefs={sectionRefs} activeSection={activeSection} />
-
-			<div className='md:hidden w-full h-fit z-30 p-4 fixed top-0 bg-background/80 backdrop-blur-md shadow-xs flex items-center justify-between'>
-				<h1 className='text-2xl font-bold'>{activeTitle}</h1>
-				<SidebarTrigger>
-					<Menu className='h-6 w-6' />
-				</SidebarTrigger>
-			</div>
-
-			<div className='fixed right-4 top-1/2 transform -translate-y-1/2 z-20 md:hidden'>
-				<div className='flex flex-col items-center gap-3'>
-					{sections.map((section, index) => (
-						<button
-							key={section.id}
-							onClick={() => navigateToSection(index)}
-							className='relative p-1 focus:outline-hidden'
-							aria-label={`Jump to ${section.title} section`}
-						>
-							<div
-								className={`h-2 w-2 rounded-full transition-colors ${
-									activeSection === section.id
-										? 'bg-primary'
-										: 'bg-muted-foreground/30 hover:bg-muted-foreground'
-								}`}
-							/>
-							{activeSection === section.id && (
-								<motion.div
-									className='absolute inset-0 h-4 w-4 border border-primary rounded-full'
-									initial={{ scale: 0, opacity: 0 }}
-									animate={{ scale: 1, opacity: 1 }}
-									layoutId='activeSectionIndicator'
-								/>
+		<div className='portfolio' data-active={activeSection}>
+			<a className='skip' href='#main'>Skip to content</a>
+			<Navigation active={activeSection} />
+			<main id='main' className='min-w-0 flex-1'>
+				{sections.map(({ id, title, content }, index) => {
+					const View = views[id];
+					return (
+						<section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`}
+							ref={node => { sectionRefs.current[index] = node; }}>
+							{id !== 'about' && (
+								<motion.h2 id={`${id}-title`} className='chapter-title' variants={rise}
+									initial='hidden' whileInView='visible' viewport={{ once: true }}>
+									<span className='index'>{String(index + 1).padStart(2, '0')}</span>
+									{id === 'experience' ? 'Career history' : title}
+								</motion.h2>
 							)}
-						</button>
-					))}
-				</div>
-			</div>
-
-			<main className='flex-1 min-w-0 pt-16 md:pt-0'>
-				{sections.map((section, index) => (
-					<Section
-						key={section.id}
-						ref={(el) => {
-							sectionRefs.current[index] = el;
-						}}
-						id={section.id}
-						title={section.title}
-						content={section.content}
-					/>
-				))}
+							<View content={content} />
+						</section>
+					);
+				})}
 			</main>
-		</SidebarProvider>
+		</div>
 	);
 }

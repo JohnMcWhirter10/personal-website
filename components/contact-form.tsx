@@ -1,43 +1,16 @@
 'use client';
 
-import { useState } from 'react';
 import { MailIcon, Send } from 'lucide-react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { motion } from 'framer-motion';
-import { create } from '@/lib/actions';
-import {
-	CONTACT_MESSAGE_MAX,
-	CONTACT_NAME_MAX,
-	ContactSchema,
-	type ContactValues,
-} from '@/lib/contact-schema';
+import { useContactForm } from '@/hooks/use-contact-form';
+import { CONTACT_MESSAGE_MAX, CONTACT_NAME_MAX } from '@/lib/contact-schema';
 import { Button } from '@/components/ui/button';
 import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
 export function ContactForm() {
-	const [formSubmitted, setFormSubmitted] = useState('');
-	const [submitError, setSubmitError] = useState('');
-	const form = useForm({
-		resolver: zodResolver(ContactSchema),
-		defaultValues: { name: '', email: '', message: '' },
-	});
-
-	const onSubmit = async (values: ContactValues) => {
-		setSubmitError('');
-		const formData = new FormData();
-		formData.append('name', values.name);
-		formData.append('email', values.email);
-		formData.append('message', values.message);
-		const result = await create(formData);
-		if (!result.ok) {
-			setSubmitError(result.error);
-			return;
-		}
-		setFormSubmitted(values.name);
-	};
+	const { form, onSubmit, formSubmitted, submitError } = useContactForm();
 
 	if (formSubmitted) {
 		return (
@@ -55,7 +28,7 @@ export function ContactForm() {
 
 	return (
 		<Form {...form}>
-			<form onSubmit={form.handleSubmit(onSubmit)} className='space-y-3'>
+			<form onSubmit={onSubmit} className='space-y-3'>
 				{(['name', 'email', 'message'] as const).map((fieldName) => (
 					<FormField
 						key={fieldName}

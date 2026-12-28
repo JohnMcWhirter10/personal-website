@@ -8,7 +8,7 @@ import Experience from '@/components/portfolio/experience-section';
 import Projects from '@/components/portfolio/projects-section';
 import Skills from '@/components/portfolio/skills-section';
 import Education from '@/components/portfolio/education-section';
-import Connect from '@/components/sections/connect';
+import Connect from '@/components/portfolio/connect-section';
 import { sections } from '@/lib/data';
 import { rise } from '@/lib/motion';
 import { useActiveSection } from '@/hooks/use-active-section';

@@ -10,7 +10,7 @@ import { profile } from '@/lib/profile';
 import { stateChange } from '@/lib/motion';
 
 function Mark() {
-	return <a href='#about' className='mark' aria-label={`${profile.name} home`}>JM</a>;
+	return <a href='#about' className='mark' aria-label={`JM — ${profile.name} home`}>JM</a>;
 }
 
 function Resume() {
@@ -28,11 +28,11 @@ function Links({ active, placement, onSelect }: LinksProps) {
 	return (
 		<nav aria-label='Portfolio' className={`chapter-links ${placement}`}>
 			{sections.map(({ title, id }, i) => (
-				<a key={id} href={`#${id}`} aria-label={title} title={title}
+				<a key={id} href={`#${id}`} title={title}
 					aria-current={id === active ? 'location' : undefined}
 					onClick={() => onSelect?.(id)}>
-					<span className='index'>{String(i + 1).padStart(2, '0')}</span>
-					<span className='rail-label'>{title}</span>
+					<span className='index'>{String(i + 1).padStart(2, '0')}</span>{' '}
+					<span className='chapter-label'>{title}</span>
 					{id === active && (
 						<motion.span aria-hidden layoutId={`marker-${placement}`} transition={stateChange}
 							className='ml-auto rail-label'>
@@ -56,9 +56,9 @@ export function Navigation({ active }: { active: string }) {
 				<Sidebar collapsed={collapsed} onCollapsedChange={setCollapsed}>
 					<SidebarHeader>
 						{!collapsed && <div><Mark /></div>}
-						<SidebarToggle />
+						<SidebarToggle aria-controls='section-index' />
 					</SidebarHeader>
-					<SidebarContent>
+					<SidebarContent id='section-index'>
 						<div className='rail-label px-6 py-8'>
 							<strong className='text-xl tracking-tight'>{profile.name}</strong>
 							<p className='text-sm'>{profile.occupation?.title}</p>

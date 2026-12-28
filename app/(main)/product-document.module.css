@@ -1,0 +1,94 @@
+.page {
+	color-scheme: light;
+	--color-background: white;
+	--color-foreground: black;
+	--color-muted: white;
+	--color-muted-foreground: black;
+	--color-primary: black;
+	--color-primary-foreground: white;
+	--color-border: black;
+	--color-destructive: black;
+	--color-red-500: black;
+	--color-green-600: black;
+	min-height: 100svh;
+	padding: clamp(1.25rem, 5vw, 4rem) 1.25rem;
+	background: white;
+	color: black;
+	line-height: 1.65;
+	overflow-wrap: anywhere;
+	user-select: text;
+}
+
+.page > * {
+	max-width: 44rem;
+	margin-inline: auto;
+}
+
+.page > header,
+.page > footer {
+	font-size: .875rem;
+}
+
+.page > header {
+	margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.page > footer {
+	margin-top: 4rem;
+	border-top: 1px solid;
+	padding-top: 1.5rem;
+}
+
+.page > footer p + p { margin-top: .75rem; }
+
+.page :is(h1, h2, h3) {
+	font-family: inherit;
+	line-height: 1.2;
+	letter-spacing: -.025em;
+}
+
+.page h1 {
+	font-size: clamp(2rem, 5vw, 3rem);
+	letter-spacing: -.045em;
+	margin-bottom: 1rem;
+}
+
+.page h2 {
+	font-size: 1.5rem;
+	margin-top: 2.5rem;
+}
+
+.page h3 { margin-top: 1.5rem; }
+.page hr { margin-block: 2rem; }
+.page code { padding: 0; }
+
+.page a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: .2em;
+}
+
+.page a:hover { text-decoration-thickness: 2px; }
+.page nav a:not(:hover, [aria-current]) { text-decoration: none; }
+.page nav a[aria-current] { font-weight: 600; }
+
+.page :is(input, textarea, button) {
+	border: 1px solid black;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.page button {
+	background: black;
+	color: white;
+}
+
+.page button:hover {
+	background: white;
+	color: black;
+}
+
+.page :focus-visible {
+	outline: 2px solid black;
+	outline-offset: 3px;
+}

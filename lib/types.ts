@@ -4,7 +4,7 @@ export interface SectionContentProps {
 	content: string;
 }
 
-export type SectionId = 'about' | 'experience' | 'projects' | 'education' | 'connect';
+export type SectionId = 'about' | 'experience' | 'projects' | 'skills' | 'education' | 'connect';
 
 export interface SectionType {
 	id: SectionId;
@@ -23,8 +23,11 @@ export interface JobType {
 	companyUrl?: string;
 }
 
+export type ProjectStatus = 'deployed' | 'archived' | 'in-progress';
+
 export interface ProjectType {
 	title: string;
+	status?: ProjectStatus;
 	description: string;
 	link?: string;
 	image: StaticImageData;

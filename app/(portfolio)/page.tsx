@@ -5,7 +5,7 @@ import { motion, MotionConfig } from 'framer-motion';
 import { Navigation } from '@/components/portfolio/navigation';
 import Hero from '@/components/portfolio/hero-section';
 import Experience from '@/components/portfolio/experience-section';
-import Projects from '@/components/sections/projects';
+import Projects from '@/components/portfolio/projects-section';
 import Education from '@/components/sections/education';
 import Connect from '@/components/sections/connect';
 import { sections } from '@/lib/data';

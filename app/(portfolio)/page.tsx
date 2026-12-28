@@ -6,6 +6,7 @@ import { Navigation } from '@/components/portfolio/navigation';
 import Hero from '@/components/portfolio/hero-section';
 import Experience from '@/components/portfolio/experience-section';
 import Projects from '@/components/portfolio/projects-section';
+import Skills from '@/components/portfolio/skills-section';
 import Education from '@/components/sections/education';
 import Connect from '@/components/sections/connect';
 import { sections } from '@/lib/data';
@@ -17,7 +18,7 @@ const views = {
 	about: Hero,
 	experience: Experience,
 	projects: Projects,
-	skills: () => null,
+	skills: Skills,
 	education: Education,
 	connect: Connect,
 };

@@ -1,20 +1,25 @@
 import type { SectionType } from './types';
+import { profile } from './profile';
 
 export const sections: SectionType[] = [
 	{
 		id: 'about',
 		title: 'About',
-		content:
-			'I design systems that make work more efficient. As an Application Engineer I map messy processes, cut friction from workflows, and ship the applications, automation, and architecture that let teams move faster with fewer handoffs.',
+		content: profile.bio,
 	},
 	{
 		id: 'experience',
-		title: 'Experience',
+		title: 'Career',
 		content: '',
 	},
 	{
 		id: 'projects',
 		title: 'Projects',
+		content: '',
+	},
+	{
+		id: 'skills',
+		title: 'Skills',
 		content: '',
 	},
 	{

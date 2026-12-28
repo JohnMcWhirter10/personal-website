@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+body {
+	font-family: var(--mondrian-font-family);
+	background: var(--mondrian-background);
+	color: var(--mondrian-text);
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	color: black;
+	background: var(--mondrian-yellow);
+}
+
+@layer base {
+	:focus-visible {
+		outline: 3px solid var(--mondrian-focus);
+		outline-offset: 3px;
+	}
+	button, a { cursor: pointer; }
+}

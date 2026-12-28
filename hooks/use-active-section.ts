@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, type RefObject } from 'react';
-import { MOBILE_BREAKPOINT, MOBILE_HEADER_PX } from '@/lib/scroll';
 
 const SENTINEL_FRACTION = 0.25;
 const BOTTOM_PX = 8;
@@ -13,10 +12,10 @@ export function useActiveSection(
 	const [activeSection, setActiveSection] = useState(sectionIds[0] ?? '');
 
 	useEffect(() => {
-		let ticking = false;
+		let frame = 0;
 
 		const update = () => {
-			ticking = false;
+			frame = 0;
 			const ids = sectionIds;
 			if (ids.length === 0) return;
 
@@ -27,9 +26,9 @@ export function useActiveSection(
 				return;
 			}
 
-			const sentinel =
-				(window.innerWidth < MOBILE_BREAKPOINT ? MOBILE_HEADER_PX : 0) +
-				window.innerHeight * SENTINEL_FRACTION;
+			const first = sectionRefs.current[0];
+			const header = first ? parseFloat(getComputedStyle(first).scrollMarginTop) : 0;
+			const sentinel = header + window.innerHeight * SENTINEL_FRACTION;
 
 			let current = ids[0];
 			for (let i = 0; i < ids.length; i++) {
@@ -44,17 +43,19 @@ export function useActiveSection(
 		};
 
 		const onScrollOrResize = () => {
-			if (!ticking) {
-				ticking = true;
-				requestAnimationFrame(update);
-			}
+			if (!frame) frame = requestAnimationFrame(update);
 		};
 
+		// Filters and disclosures can change the visible section without a scroll event.
+		const observer = new ResizeObserver(onScrollOrResize);
+		sectionRefs.current.forEach(el => { if (el) observer.observe(el); });
 		window.addEventListener('scroll', onScrollOrResize, { passive: true });
 		window.addEventListener('resize', onScrollOrResize);
 		update();
 
 		return () => {
+			observer.disconnect();
+			cancelAnimationFrame(frame);
 			window.removeEventListener('scroll', onScrollOrResize);
 			window.removeEventListener('resize', onScrollOrResize);
 		};

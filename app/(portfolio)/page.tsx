@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { motion, MotionConfig } from 'framer-motion';
 import { Navigation } from '@/components/portfolio/navigation';
-import About from '@/components/sections/about';
+import Hero from '@/components/portfolio/hero-section';
 import Experience from '@/components/sections/experience';
 import Projects from '@/components/sections/projects';
 import Education from '@/components/sections/education';
@@ -14,7 +14,7 @@ import { useActiveSection } from '@/hooks/use-active-section';
 
 const sectionIds = sections.map((section) => section.id);
 const views = {
-	about: About,
+	about: Hero,
 	experience: Experience,
 	projects: Projects,
 	skills: () => null,

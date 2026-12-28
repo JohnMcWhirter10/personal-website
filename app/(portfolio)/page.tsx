@@ -5,7 +5,7 @@ import { MainSidebar } from '@/components/main-sidebar';
 import { Section } from '@/components/section';
 import { sections } from '@/lib/data';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
-import { motion } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import { Menu } from 'lucide-react';
 import { useActiveSection } from '@/hooks/use-active-section';
 import { isMobileViewport, scrollToSection } from '@/lib/scroll';
@@ -13,6 +13,14 @@ import { isMobileViewport, scrollToSection } from '@/lib/scroll';
 const sectionIds = sections.map((section) => section.id);
 
 export default function Home() {
+	return (
+		<MotionConfig reducedMotion='user'>
+			<Portfolio />
+		</MotionConfig>
+	);
+}
+
+function Portfolio() {
 	const sectionRefs = useRef<(HTMLElement | null)[]>([]);
 	const activeSection = useActiveSection(sectionRefs, sectionIds);
 	const activeTitle = sections.find((section) => section.id === activeSection)?.title ?? 'About';

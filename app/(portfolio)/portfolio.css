@@ -54,6 +54,20 @@ body :is(button, .mondrian-button):hover:not(:disabled) {
 	padding-top: 4rem;
 }
 .portfolio[data-active='education'] { --nav-color: var(--maroon); }
+#education {
+	--mondrian-background: var(--maroon);
+	--mondrian-border: white;
+	--mondrian-text: white;
+	--mondrian-focus: white;
+	background: var(--maroon);
+	color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.chapter-links a, .topbar { transition: background-color var(--mondrian-motion-reveal); }
+}
+@media (width < 768px) {
+	.portfolio[data-active='education'] .topbar { background: var(--maroon); color: white; }
+}
 .portfolio main { container-type: inline-size; }
 .portfolio section { scroll-margin-top: 4rem; outline: none; }
 .portfolio section:not(#about) {

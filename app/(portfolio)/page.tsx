@@ -7,7 +7,7 @@ import Hero from '@/components/portfolio/hero-section';
 import Experience from '@/components/portfolio/experience-section';
 import Projects from '@/components/portfolio/projects-section';
 import Skills from '@/components/portfolio/skills-section';
-import Education from '@/components/sections/education';
+import Education from '@/components/portfolio/education-section';
 import Connect from '@/components/sections/connect';
 import { sections } from '@/lib/data';
 import { rise } from '@/lib/motion';

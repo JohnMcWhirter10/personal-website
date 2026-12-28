@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -21,48 +20,21 @@ const shortcuts = [
 export default function SimplyControlMarketingPage() {
 	return (
 		<article className='space-y-10'>
-			<section className='flex flex-col gap-6 sm:flex-row sm:items-center'>
-				<Image
-					src='/simply-control/icon.png'
-					alt='Simply Control app icon'
-					width={96}
-					height={96}
-					className='rounded-2xl border border-border shrink-0'
-					priority
-				/>
-				<div className='space-y-2'>
-					<p className='text-xs uppercase tracking-widest text-muted-foreground'>macOS App · Entertainment</p>
-					<h1 className='text-3xl sm:text-4xl font-bold tracking-tight'>Simply Control</h1>
-					<p className='text-lg text-muted-foreground'>
-						Local Wi-Fi TV remote for your Mac. Scan this Wi-Fi network, pair once with a PIN, and control playback,
-						volume, apps, and text entry directly from your computer.
-					</p>
-					<p className='text-sm text-muted-foreground'>
-						Version 1.0.0 · Requires macOS 13.0 or later · Copyright © 2026 John McWhirter
-					</p>
+			<header className='space-y-3'>
+				<h1 className='font-bold'>Simply Control</h1>
+				<p className='text-lg'>
+					Local Wi-Fi TV remote for your Mac. Scan this Wi-Fi network, pair once with a PIN, and control playback,
+					volume, apps, and text entry directly from your computer.
+				</p>
+				<p className='text-sm'>
+					Version 1.0.0 · Requires macOS 13.0 or later · Copyright © 2026 John McWhirter
+				</p>
+				<div className='flex flex-wrap gap-x-5 gap-y-2 text-sm'>
+					<Link href='/simply-control/support'>Get Support</Link>
+					<Link href='/simply-control/privacy'>Privacy Policy</Link>
+					<Link href='/simply-control/privacy-choices'>Privacy Choices</Link>
 				</div>
-			</section>
-
-			<section className='flex flex-wrap gap-3'>
-				<Link
-					href='/simply-control/support'
-					className='inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors'
-				>
-					Get Support
-				</Link>
-				<Link
-					href='/simply-control/privacy'
-					className='inline-flex items-center rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted transition-colors'
-				>
-					Privacy Policy
-				</Link>
-				<Link
-					href='/simply-control/privacy-choices'
-					className='inline-flex items-center rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted transition-colors'
-				>
-					Privacy Choices
-				</Link>
-			</section>
+			</header>
 
 			<section className='space-y-3'>
 				<h2 className='text-2xl font-bold'>What it does</h2>

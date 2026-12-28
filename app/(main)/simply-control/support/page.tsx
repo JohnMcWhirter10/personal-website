@@ -60,7 +60,7 @@ export default function SimplyControlSupportPage() {
 					</Link>
 					. The publisher aims to reply within 5 business days.
 				</p>
-				<div className='max-w-xl rounded-lg border border-border p-6'>
+				<div className='max-w-xl pt-3'>
 					<ContactForm />
 				</div>
 			</section>

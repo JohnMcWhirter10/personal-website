@@ -56,9 +56,9 @@ export function Navigation({ active }: { active: string }) {
 				<Sidebar collapsed={collapsed} onCollapsedChange={setCollapsed}>
 					<SidebarHeader>
 						{!collapsed && <div><Mark /></div>}
-						<SidebarToggle aria-controls='section-index' />
+						<SidebarToggle />
 					</SidebarHeader>
-					<SidebarContent id='section-index'>
+					<SidebarContent>
 						<div className='rail-label px-6 py-8'>
 							<strong className='text-xl tracking-tight'>{profile.name}</strong>
 							<p className='text-sm'>{profile.occupation?.title}</p>

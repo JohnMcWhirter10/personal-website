@@ -55,8 +55,11 @@ body :is(button, .mondrian-button):hover:not(:disabled) {
 .portfolio[data-active='education'] { --nav-color: var(--maroon); }
 #education {
 	--mondrian-background: var(--maroon);
+	--mondrian-surface-muted: var(--maroon);
 	--mondrian-border: white;
+	--mondrian-border-subtle: white;
 	--mondrian-text: white;
+	--mondrian-text-muted: white;
 	--mondrian-focus: white;
 	background: var(--maroon);
 	color: white;

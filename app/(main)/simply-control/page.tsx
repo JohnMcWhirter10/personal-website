@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -21,7 +22,13 @@ export default function SimplyControlMarketingPage() {
 	return (
 		<article className='space-y-10'>
 			<header className='space-y-3'>
-				<h1 className='font-bold'>Simply Control</h1>
+				<div className='flex flex-wrap items-center gap-4'>
+					<Image src='/simply-control/icon.png' alt='Simply Control app icon' width={80} height={80} />
+					<div>
+						<p className='text-sm'>macOS App · Entertainment</p>
+						<h1 className='font-bold'>Simply Control</h1>
+					</div>
+				</div>
 				<p className='text-lg'>
 					Local Wi-Fi TV remote for your Mac. Scan this Wi-Fi network, pair once with a PIN, and control playback,
 					volume, apps, and text entry directly from your computer.

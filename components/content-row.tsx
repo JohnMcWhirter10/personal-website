@@ -1,9 +1,12 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import Link from 'next/link';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { cn } from '@/lib/utils';
+
+const isInternalHref = (href: string) => href.startsWith('/') && !href.startsWith('//');
 
 type ContentRowProps = {
 	title: string;
@@ -31,13 +34,18 @@ const Title = ({ title, href }: { title: string; href?: string }) => {
 	const className = 'font-heading font-bold text-lg md:text-xl text-foreground';
 
 	if (href) {
+		const linkClassName = cn(className, 'inline-flex items-center gap-1.5 hover:text-primary transition-colors');
+
+		if (isInternalHref(href)) {
+			return (
+				<Link href={href} className={linkClassName}>
+					{title}
+				</Link>
+			);
+		}
+
 		return (
-			<a
-				href={href}
-				target='_blank'
-				rel='noopener noreferrer'
-				className={cn(className, 'inline-flex items-center gap-1.5 hover:text-primary transition-colors')}
-			>
+			<a href={href} target='_blank' rel='noopener noreferrer' className={linkClassName}>
 				{title}
 				<ExternalLink className='size-4 shrink-0' aria-hidden />
 			</a>
@@ -49,13 +57,19 @@ const Title = ({ title, href }: { title: string; href?: string }) => {
 
 const Subtitle = ({ subtitle, href }: { subtitle: string; href?: string }) => {
 	if (href) {
+		const linkClassName =
+			'inline-flex items-center gap-1.5 text-base text-foreground/80 hover:text-primary transition-colors';
+
+		if (isInternalHref(href)) {
+			return (
+				<Link href={href} className={linkClassName}>
+					{subtitle}
+				</Link>
+			);
+		}
+
 		return (
-			<a
-				href={href}
-				target='_blank'
-				rel='noopener noreferrer'
-				className='inline-flex items-center gap-1.5 text-base text-foreground/80 hover:text-primary transition-colors'
-			>
+			<a href={href} target='_blank' rel='noopener noreferrer' className={linkClassName}>
 				{subtitle}
 				<ExternalLink className='size-3.5 shrink-0' aria-hidden />
 			</a>

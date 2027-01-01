@@ -36,12 +36,12 @@ function ProjectCard({ project }: { project: ProjectType }) {
 	return (
 		<Dialog>
 			<article className={styles.project}>
-				<AspectRatio ratio={2} theme='blue'>
+				<AspectRatio ratio={2.4} theme='blue'>
 					<div className='absolute inset-0 bg-white'>
-						<Image src={image} alt='' fill sizes='(max-width: 767px) 90vw, 36vw' className='object-contain' />
+						<Image src={image} alt='' fill sizes='(max-width: 600px) 90vw, (max-width: 900px) 45vw, 380px' className='object-contain' />
 					</div>
 				</AspectRatio>
-				<div className='flex flex-wrap items-center justify-between gap-2 mt-4'>
+				<div className='flex flex-wrap items-center justify-between gap-2 mt-2'>
 					{badge && <Badge size='sm' theme={badge.theme} data-status={status}>{badge.label}</Badge>}
 					{link && <ProjectLink href={link} title={title} />}
 				</div>
@@ -50,8 +50,8 @@ function ProjectCard({ project }: { project: ProjectType }) {
 						{title} <Plus size={20} className='shrink-0' aria-hidden />
 					</DialogTrigger>
 				</h3>
-				<p className='line-clamp-3'>{description}</p>
-				<p className='eyebrow mt-4'>{categories.join(' / ')}</p>
+				<p className='line-clamp-2 text-sm'>{description}</p>
+				<p className='eyebrow mt-2'>{categories.join(' / ')}</p>
 			</article>
 			<DialogContent>
 				<DialogTitle>{title}</DialogTitle>

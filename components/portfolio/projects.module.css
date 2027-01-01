@@ -17,8 +17,8 @@
 .grid {
 	position: relative;
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 3.5rem 2rem;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+	gap: 2rem 1.5rem;
 }
 .project { position: relative; }
 /* Badge only exposes primary and neutral planes. Reserve success for live work. */
@@ -32,11 +32,12 @@
 	justify-content: space-between;
 	gap: .75rem;
 	width: 100%;
-	margin: .5rem 0;
+	margin: .125rem 0;
 	border: none;
 	padding: 0;
 	text-align: left;
-	font-size: clamp(1.4rem, 3cqi, 2.5rem);
+	font-size: clamp(1.25rem, 2.5cqi, 1.5rem);
+	line-height: 1.2;
 	letter-spacing: -.05em;
 }
 .project h3 button::after {
@@ -45,20 +46,16 @@
 	inset: 0;
 	z-index: 2;
 }
-.project h3 button:is(:hover, :focus-visible) {
+.project h3 button:not(:disabled):is(:hover, :focus-visible) {
 	outline: none;
 	text-decoration: underline;
 }
 .project h3 button:focus-visible::after { outline: 3px solid var(--mondrian-focus); outline-offset: 5px; }
 @container (width < 700px) {
-	.grid { grid-template-columns: 1fr; }
 	.gallery [role='tab'] { font-size: .875rem; padding-inline: .55rem; }
 }
 @container (width < 365px) {
 	.gallery [role='tablist'] { display: grid; grid-template-columns: repeat(2, 1fr); }
 	.gallery [role='tab']:nth-child(3) { border-left: none; }
 	.gallery [role='tab']:nth-child(n+3) { border-top: var(--rule); }
-}
-@container (width > 1260px) {
-	.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

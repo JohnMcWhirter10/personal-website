@@ -4,7 +4,7 @@ export const softwareLanguages = {
 };
 
 export const preferredTechStacks = [
-	{ name: 'Web', tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
+	{ name: 'Web', tools: ['Next.js', 'React', 'Angular', 'TypeScript', 'Tailwind CSS'] },
 	{ name: 'Serverless', tools: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'Cognito'] },
 	{ name: 'Mobile', tools: ['Expo', 'React Native', 'Flutter', 'Dart'] },
 	{ name: 'Data & AI', tools: ['Python', 'Flask', 'Ollama'] },

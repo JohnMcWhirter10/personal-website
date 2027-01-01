@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download, Menu } from 'lucide-react';
 import {
@@ -50,6 +50,17 @@ export function Navigation({ active }: { active: string }) {
 	const [open, setOpen] = useState(false);
 	const destination = useRef<string | null>(null);
 
+	useEffect(() => {
+		if (!open) return;
+		const wide = window.matchMedia('(min-width: 48rem)');
+		const closeIfWide = () => {
+			if (wide.matches) setOpen(false);
+		};
+		closeIfWide();
+		wide.addEventListener('change', closeIfWide);
+		return () => wide.removeEventListener('change', closeIfWide);
+	}, [open]);
+
 	return (
 		<>
 			<div className='rail' data-compact={collapsed}>
@@ -83,9 +94,13 @@ export function Navigation({ active }: { active: string }) {
 					<Drawer open={open} onOpenChange={setOpen}>
 						<DrawerTrigger theme='neutral' aria-label='Open navigation'><Menu aria-hidden /></DrawerTrigger>
 						<DrawerContent aria-describedby={undefined} onCloseAutoFocus={event => {
-							if (!destination.current) return;
+							const target = destination.current
+								? document.getElementById(destination.current)
+								: Array.from(document.querySelectorAll<HTMLAnchorElement>('.chapter-links:not(.mobile) a[aria-current]'))
+									.find(link => link.getClientRects().length);
+							if (!target) return;
 							event.preventDefault();
-							document.getElementById(destination.current)?.focus({ preventScroll: true });
+							target.focus({ preventScroll: true });
 							destination.current = null;
 						}}>
 							<DrawerTitle>{profile.name}</DrawerTitle>

@@ -5,6 +5,7 @@ import VectorVetted from '@/assets/images/vectorVettedLogo.png';
 import ULSWAPDAQ from '@/assets/images/ULSWAPDAQ.png';
 import TexasInstruments from '@/assets/images/TexasInstruments.png';
 import MondrianUI from '@/assets/images/mondrian-ui.png';
+import Avalon from '@/assets/images/Avalon.png';
 import Aetheron from '@/assets/images/aetheron.png';
 import DCCapture from '@/assets/images/DC_Capture.png';
 import Guacstack from '@/assets/images/guacstack.png';
@@ -61,6 +62,13 @@ export const projects: ProjectType[] = [
 		image: Aetheron,
 		description:
 			'A futuristic pass-and-play social deduction game for local multiplayer on a single device. Players take secret roles in the Aetheron facility, hide information between turns, and work through security cycles completely offline.',
+		categories: ['Mobile Development', 'Flutter', 'Dart', 'Game Development'],
+	},
+	{
+		title: 'Avalon Game',
+		image: Avalon,
+		description:
+			'Mobile implementation of the popular social deduction board game Avalon with a pass-and-play format. Features complex navigation handling multiple game phases and secure information hiding between player turns.',
 		categories: ['Mobile Development', 'Flutter', 'Dart', 'Game Development'],
 	},
 	{

@@ -27,17 +27,6 @@ body {
 	html { scroll-behavior: smooth; }
 }
 
-/* Keep the packaged controls flat, even where the default hover projects a shadow. */
-body :is(button, .mondrian-button, input, textarea):is(:hover, :active, :focus-visible):not(:disabled) {
-	box-shadow: none;
-	transform: none;
-}
-
-body :is(button, .mondrian-button):hover:not(:disabled) {
-	outline: 2px solid currentColor;
-	outline-offset: -6px;
-}
-
 .skip {
 	position: fixed;
 	top: -6rem;
